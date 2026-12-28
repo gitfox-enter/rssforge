@@ -1,0 +1,31 @@
+# ============================================================
+# sites.yaml 格式示例（纯结构演示，不是任何人的实际订阅列表）
+# 真实源清单存在公开仓的 Actions secret `SITES_YAML` 里，不进 git 历史。
+# ============================================================
+
+sites:
+  # 最小配置：只需要 url 和 name
+  - url: https://example.com/
+    name: 示例站点
+
+  # 完整配置（可选字段都有默认值）
+  - url: https://deal-site.example.com/
+    name: 优惠站
+    tier: high            # high / medium / low，控制抓取频率
+    interval: 30          # 抓取间隔（分钟）
+    max_pages: 3          # 每站最多翻多少页
+    fast_check: true      # 快速检查模式
+    js_render: true       # 需要浏览器渲染的站点
+
+  # RSS 源（走通用 RSS 解析器）
+  - url: https://rss-site.example.com/
+    name: RSS 源站
+    parser: rss
+    rss_feed: https://rss-site.example.com/feed
+
+# 死站记录（可选）：确认无法访问后加入，避免引擎反复重试
+dead_sites:
+  https://dead-site.example.com/:
+    reason: 域名无法解析
+    confirmed_at: '2026-01-01'
+    test_result: DNS 解析失败

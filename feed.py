@@ -111,7 +111,7 @@ def write_xml(feed_items, outdir):
     p = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<rss version="2.0"><channel>',
          '<title>RSSForge 羊毛线报</title>',
-         '<link>https://github.com/gitfox-enter/RSSForge</link>',
+         '<link>https://github.com/gitfox-enter/rssforge</link>',
          '<description>RSSForge 精炼羊毛线报（已过滤导航页/乱码，价格优先）</description>',
          '<language>zh-CN</language>']
     for it in feed_items:
